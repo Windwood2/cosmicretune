@@ -161,7 +161,7 @@
 
   function restore() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE));
+      const saved = JSON.parse(sessionStorage.getItem(STORAGE));
       if (saved && saved.catalog === catalog && Array.isArray(saved.order) &&
           saved.order.length === songs.length && new Set(saved.order).size === songs.length &&
           saved.order.every(slug => bySlug.has(slug)) && Number.isInteger(saved.index) &&
@@ -183,7 +183,7 @@
     const now = Date.now();
     if (!force && now - lastSave < 5000) return;
     state.position = elapsed();
-    try { localStorage.setItem(STORAGE, JSON.stringify(state)); } catch {}
+    try { sessionStorage.setItem(STORAGE, JSON.stringify(state)); } catch {}
     lastSave = now;
   }
 
